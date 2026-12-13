@@ -51,10 +51,9 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>com.mysql</groupId>
-            <artifactId>mysql-connector-j</artifactId>
-            <version>26.7.0</version>
-            <scope>compile</scope>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -102,6 +101,7 @@
     </dependencies>
 
     <build>
+        <finalName>incidencias-aulas</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>

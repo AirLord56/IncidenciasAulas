@@ -9,26 +9,28 @@ API REST para registrar y gestionar incidencias del centro (averías en un aula,
 - `TECNICO` y `ADMIN` cambian el estado (`ABIERTA`, `EN_PROCESO`, `RESUELTA`). Solo `ADMIN` elimina.
 - Solo `ADMIN` consulta usuarios y modifica sus roles (se valida en el backend que el rol exista).
 
-## Requisitos
-- JDK 21
-- MySQL en ejecución (la base de datos `incidencias` se crea sola)
-- Navegador y, opcionalmente, Postman; Python 3 para servir el frontend
+## Requisitos y ejecución
+- JDK 21 y Maven 3.9+ (o Docker).
+- PostgreSQL con una base de datos creada, por ejemplo `incidencias`.
+- Configura estas variables en tu terminal o IDE (no guardes secretos en Git):
 
-## Instalación y configuración
-1. `git clone <url-del-repositorio>` y entrar en la carpeta.
-2. En `src/main/resources/application.properties` ajusta `spring.datasource.username` y `spring.datasource.password`.
-3. `jwt.secret` es la clave de firma del token (mínimo 32 caracteres). Al ser fija, un token válido sigue funcionando tras reiniciar la aplicación.
+| Variable | Ejemplo / descripción |
+|---|---|
+| `DB_URL` | `jdbc:postgresql://localhost:5432/incidencias` |
+| `DB_USERNAME` | Usuario de PostgreSQL |
+| `DB_PASSWORD` | Contraseña de PostgreSQL |
+| `JWT_SECRET` | Nueva clave aleatoria de al menos 32 caracteres |
+| `PORT` | Opcional, 8080 en local |
 
-## Ejecución
-**Backend:** `./mvnw spring-boot:run` (Windows: `mvnw.cmd spring-boot:run`) → `http://localhost:8080`
+Ejecuta `mvn spring-boot:run` y abre `http://localhost:8080`. El frontend y el backend se sirven desde Spring Boot, sin un servidor adicional. Las tablas se generan mediante Hibernate al arrancar; no se migran los datos de MySQL.
 
-**Frontend:** `cd frontend && python3 -m http.server 5500` y abrir `http://localhost:5500`. La URL de la API se cambia en `frontend/js/config.js`.
-
-**Primer administrador:** registra un usuario y, en MySQL:
+**Primer administrador:** registra una cuenta de prueba y, desde un cliente SQL autorizado conectado a PostgreSQL, ejecuta:
 ```sql
-UPDATE usuario SET roles = 'ROLE_ADMIN' WHERE email = 'admin@test.com';
+UPDATE usuario SET roles = 'ROLE_ADMIN' WHERE email = 'admin@example.com';
 ```
-Después, con ese usuario, usa la sección de administración (o `PATCH /usuarios/{id}/roles`) para asignar `ROLE_TECNICO`. El usuario debe volver a iniciar sesión para obtener un token con el nuevo rol.
+Sustituye el email por el de esa cuenta. Cierra sesión y vuelve a entrar para obtener un JWT con el nuevo rol. Puedes asignar `ROLE_TECNICO` a otra cuenta desde el panel de administración.
+
+Para desplegar en Render, consulta [DESPLIEGUE.md](DESPLIEGUE.md).
 
 ## Endpoints y permisos
 | Método | Ruta | Descripción | Permisos | Respuestas |
@@ -50,7 +52,7 @@ Sin token o con token inválido/caducado, las rutas protegidas devuelven **401**
 ```
 src/main/java/es/iesjuanbosco/matriculasspring/
   config/ controller/ DTO/ entity/ exception/ repository/ service/
-frontend/ (index.html, css/, js/)
+src/main/resources/static/ (index.html, css/, js/)
 ```
 
 ## Uso de inteligencia artificial

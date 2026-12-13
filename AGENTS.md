@@ -3,11 +3,11 @@
 API REST para registrar y gestionar incidencias del centro educativo, con autenticación JWT y permisos por rol.
 
 ## Tecnologías
-- Java 21, Spring Boot 4, Spring MVC, Spring Data JPA (Hibernate), MySQL
+- Java 21, Spring Boot 4, Spring MVC, Spring Data JPA (Hibernate), PostgreSQL
 - Spring Security con OAuth2 Resource Server (validación de JWT) y BCrypt
 - JJWT para generar el token (HS256), Lombok, Bean Validation (`jakarta.validation`)
-- Maven (wrapper `./mvnw`)
-- Frontend: HTML, CSS y JavaScript puro (`frontend/`), sin frameworks
+- Maven 3.9+ o Docker
+- Frontend: HTML, CSS y JavaScript puro (`src/main/resources/static/`), sin frameworks
 
 ## Arquitectura y convenciones
 - Paquete base: `es.iesjuanbosco.matriculasspring`
@@ -21,9 +21,9 @@ API REST para registrar y gestionar incidencias del centro educativo, con autent
 - Rutas en plural y minúsculas (`/incidencias`); el verbo lo indica el método HTTP.
 - Roles con prefijo `ROLE_` (`ROLE_USER`, `ROLE_TECNICO`, `ROLE_ADMIN`). Reglas generales en `SecurityConfig`; permisos por operación con `@PreAuthorize`.
 - El usuario que hace la petición se obtiene siempre de la autenticación (`Authentication`), nunca de datos enviados por el cliente.
-- La clave de firma del JWT sale de `application.properties` (`jwt.secret`).
+- La clave de firma JWT se configura en `JWT_SECRET`, referenciada por `jwt.secret`.
 - Comentarios en español.
 
 ## Comandos
-- Arrancar: `./mvnw spring-boot:run` (puerto 8080, requiere MySQL)
-- Frontend: `cd frontend && python3 -m http.server 5500` y abrir `http://localhost:5500`
+- Arrancar: `mvn spring-boot:run` (puerto 8080, requiere PostgreSQL)
+- Frontend y API: abrir `http://localhost:8080` tras arrancar Spring Boot.
